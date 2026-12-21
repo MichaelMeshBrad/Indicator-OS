@@ -1,0 +1,38 @@
+INDICATOR OS  |  PUBLISHING RC4 ON GITHUB
+
+This folder is for the publisher. Keep it separate from the four release assets.
+
+1. Use a repository you control. For a new repository, initialise it with a
+   README so there is a commit to tag. You can paste README.md into the
+   repository's README editor, then commit. LICENSE and THIRD_PARTY_NOTICES.md
+   are provided for a new project page. Preserve existing licence and credit
+   files if working in an established repository.
+
+2. Open Releases, then Draft a new release. Create the tag v1.0-rc4 if it
+   does not already exist. On a firmware source repository select the RC4
+   build commit f9a346193e68e3bd75c7c0ba9b7de75b297064f1 if present.
+   On a downloads-only repository tag the matching project page commit.
+   GitHub's automatic archives are of the tag. Include the separate complete
+   firmware Source ZIP in either case.
+
+3. Suggested title
+   Indicator OS v1.0 RC4 - SenseCAP Indicator D1L
+
+4. Paste RELEASE-NOTES.md into the description. It already includes SHA-256
+   digests for the exact packages. Select Set as a pre-release.
+
+5. Attach the four original files as release assets, without extracting,
+   renaming or recompressing them. Use Releases for the large source ZIP.
+
+   Indicator-OS-RC4-Windows.zip
+   Indicator-OS-RC4-Mac.zip
+   Indicator-OS-RC4-Docs.zip
+   Indicator-OS-RC4-Source.zip
+
+6. Preview the release, check all four files and publish when ready. Share
+   the release page with testers. Keep the corresponding source accessible
+   alongside the binaries. Never upload a device backup or private log.
+
+SHA256SUMS.txt is a duplicate of the checksums in the release notes.
+To verify on a Mac, place this text file beside the four ZIPs and run
+shasum -a 256 -c SHA256SUMS.txt from that folder.

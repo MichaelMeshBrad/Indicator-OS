@@ -1,0 +1,4 @@
+6eebb26d7b0a7122b6c89e6a4efff8f753ef2e925d3abead3cecb6fbf9011c90  Indicator-OS-RC4-Docs.zip
+d4468345718c99f487e32668b6ca2b7ef77b250d717adc3e75f06e14491c724e  Indicator-OS-RC4-Mac.zip
+f8db30feeb388415089070ca9588a56a243db9be6e58657bdecf6b195f9ce158  Indicator-OS-RC4-Source.zip
+0f7096a9a3c83bbafb372c840a22e4fb645174ba6dc250c09d41411c3edc243e  Indicator-OS-RC4-Windows.zip
