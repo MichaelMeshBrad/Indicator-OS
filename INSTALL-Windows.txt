@@ -1,0 +1,98 @@
+INDICATOR OS   /   WINDOWS INSTALLATION AND RECOVERY
+SenseCAP Indicator D1L   |   v1.0   |   Build 4351620
+
+1   SWITCH FROM WADDAMESH
+--------------------------------------------------------------------
+This installer replaces all ESP32 flash on an 8 MB SenseCAP Indicator D1L.
+Confirm the model on the label. A matching USB adapter cannot identify the
+board.
+
+Decide whether to proceed
+v1.0 creates a new MeshCore identity. Your contacts, channel keys, settings
+and history do not migrate. Export important data privately first if your
+current firmware allows it. If you need to keep the same identity in v1.0,
+stop here. The RP2040 is left unchanged.
+
+Installation and recovery have been simulated. Neither has been verified on
+a physical Windows PC with a WaddaMesh device.
+
+1    Prepare the hardware
+Attach the correct antenna before power-up. The radio may advertise
+automatically. The preset requests 869.431 MHz, 62.5 kHz bandwidth, SF8, CR
+4/8 and 22 dBm. The nominal lower edge is 869.39975 MHz. Check local
+frequency limits, power including antenna gain and airtime before
+proceeding. Stop if unsuitable.
+
+Leave the SD card out for this test. Close serial monitors and browser
+flashers. Disconnect other USB serial boards. Use a reliable data cable and
+prevent the PC from sleeping.
+
+2    Connect on Windows 10 or 11
+Install Python 3.12 with the launcher from python.org/downloads/windows/.
+Each run uses the internet to fetch esptool and pyserial into a temporary
+environment.
+
+Right-click Indicator-OS-v1.0-Windows.zip and choose Extract All. Open the
+extracted folder and double-click Install.cmd. Check the COM port against
+Device Manager. Type D1L only for the confirmed device. Press Enter for
+115200 baud or type F for 460800. Allow at least 20 minutes at the slower
+speed.
+
+3    Keep the backup and confirm the write
+Wait for the 8 MB backup to be checked against the device. Keep the folder
+shown on screen private. It may contain passwords and keys. Press Enter to
+cancel or type the following to replace the ESP32 contents.
+
+    ERASE D1L
+
+Stay connected through verification and restart. If writing fails, follow
+the recovery steps on page 2.
+
+2   FIRST START AND RECOVERY
+--------------------------------------------------------------------
+Keep the Windows installer and your private backup. Restore only works with
+the original device and a matching, intact backup.
+
+Start without an SD card
+Enter a node name. You can skip location and Wi-Fi. Check the radio
+settings. At step 5, Storage & maps, tap Continue even if the card or map
+source is unavailable. Finish Channels. The live feed works without the
+card or reader bridge. Map tiles and extended history need compatible
+storage.
+
+Check Settings > Support > About for v1.0, build 4351620. Match the channel
+key and radio settings on another node. Send a message from that node and
+check Chats > Feed. Connect Wi-Fi for network time. Restart and check that
+setup remains complete.
+
+If you cannot connect
+Look in Device Manager under Ports for a CH340 USB adapter. Check the cable
+and Windows Update for a driver. The installer accepts VID 1A86 and PID
+7523. If the adapter differs or the device security check fails, stop. Do
+not bypass the checks.
+
+If the backup fails before writing
+The installer stops before flashing. Open your Windows user folder and find
+the device folder under Indicator-Backups. If it contains only
+unverified.partial, move that incomplete folder aside. Reconnect and retry
+at 115200. Preserve any verified backup. If a previous backup differs, see
+README.txt in the Windows package before proceeding.
+
+Restore the original firmware
+If writing was interrupted, do not erase flash or create another backup.
+Correct any USB problem. On the same PC and Windows account, keep
+private.bin and sha256.txt together in the original folder under your user
+profile.
+
+    Indicator-Backups\Before-v1.0-<device ID>
+
+Double-click Restore.cmd and confirm the original D1L. Use the slower
+speed. Restoring discards all changes since the backup. To proceed, type
+the following when prompted.
+
+    RESTORE D1L
+
+Wait for verification and restart. Check the original identity locally. If
+connection fails, consult the Seeed D1L ESP32-S3 download-mode
+instructions. If verification fails, stop and retain the backup. Never post
+backup files or private keys on GitHub.

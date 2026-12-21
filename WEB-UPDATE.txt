@@ -1,0 +1,47 @@
+INDICATOR OS   /   BROWSER INSTALLATION  /  UPDATE
+SenseCAP Indicator D1L   |   v1.0   |   Build 4351620
+
+1   UPDATE A KNOWN RC6 DEVICE
+--------------------------------------------------------------------
+Only for a D1L running Indicator OS RC6 in slot 0 with the original
+Indicator OS partition layout. If unsure, use the guarded Mac installer.
+Never use this image to switch from WaddaMesh.
+
+Check the device before connecting
+Use only a standard, unencrypted 8 MB SenseCAP Indicator D1L with secure
+boot off. Check the label. Attach the correct antenna before power-up. The
+device may advertise automatically. Check local power, frequency and
+airtime limits. The fresh preset requests 869.431 MHz, BW 62.5 kHz, SF8, CR
+4/8 and 22 dBm. Its nominal lower edge is 869.39975 MHz.
+
+1    Connect and back up
+Close serial tools. Connect only the D1L by USB data cable. Open the site
+below in desktop Chrome or Edge. Click Connect, choose the Indicator serial
+port and confirm ESP32-S3. Stop on any mismatch. Use stable power and keep
+the computer awake.
+
+    https://esptool.spacehuhn.com/
+
+Click Backup and save the original privately. Confirm the file size is
+8,388,608 bytes. A size check alone cannot prove integrity. Stop if the
+read fails or the backup is incomplete. Never upload it. Do not click
+Erase.
+
+2    Load one file
+Extract the Web ZIP. Use Reset in the file list to clear any old
+selections. Leave exactly one row. Type only the digits shown below in the
+field labelled 0x. Click Select and choose the matching BIN. Check the
+offset again before clicking Program.
+
+    Indicator-OS-v1.0-D1L-UPDATE-0x20000.bin
+    Hex field      20000       (address 0x20000)
+
+The Multiple files switch may turn on when the address changes. Keep only
+the one app row. Writing this file at zero would overwrite the bootloader.
+Do not erase.
+
+3    Restart and verify
+Wait for Done, disconnect the browser and restart the D1L. Check Settings >
+Support > About for v1.0, build 4351620. If interrupted, keep the original
+backup, fix USB and retry the same image at the same offset. Never
+overwrite the backup with a failed installation.

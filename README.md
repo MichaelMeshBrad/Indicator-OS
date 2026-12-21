@@ -1,36 +1,44 @@
-# Indicator OS
+# Indicator OS v1.0
 
-A MeshCore channel display for the **Seeed SenseCAP Indicator D1L (8 MB ESP32-S3)**. Read incoming messages, see the time and hop count, and scroll through a full-screen feed. The live feed works without Wi-Fi or an SD card.
+A MeshCore channel display for the **Seeed SenseCAP Indicator D1L with 8 MB ESP32-S3 flash**. Follow received messages, see the time and hop count, and scroll through the feed in full screen.
 
-**v1.0 RC4 · build `f9a3461` · pre-release**
+**Build `4351620`** retains the RC6 firmware behaviour, including its Wi-Fi changes. This is an independent community release.
 
-Open **Releases**, select **v1.0 RC4** and expand **Assets**. Start with the Docs ZIP. Choose an installer by what is already running on the device.
+## Choose a download
 
-| Your device | Download | Effect |
+Open **Releases → v1.0 → Assets**. Download the Docs ZIP and choose one installation path. Extract the ZIP before use.
+
+| Device and goal | ZIP filename ending | What happens |
 | --- | --- | --- |
-| D1L switching from WaddaMesh on Windows 10 or 11 | `Indicator-OS-RC4-Windows.zip` | Verifies a private backup and replaces all ESP32 flash. Creates a new identity. |
-| D1L already running a recognised Indicator OS build on macOS | `Indicator-OS-RC4-Mac.zip` | Updates the app in slot 0. Preserves settings and identity. No backup or automatic rollback. |
-| Reading or troubleshooting | `Indicator-OS-RC4-Docs.zip` | PDF and text guides for both installers, recovery and everyday use. |
-| Building or reviewing the firmware | `Indicator-OS-RC4-Source.zip` | RC4 firmware source with pinned dependencies and BUILD-RC4.txt. |
+| Existing Indicator OS on Mac | `-Mac.zip` | Checks the current firmware and boot slot before updating only the app. No automatic backup. |
+| RC6 confirmed in slot 0, desktop Chrome or Edge | `-Web-UPDATE.zip` | Manual app update at **0x20000**. Retains identity and settings on the supported layout. |
+| Switching from WaddaMesh on Windows | `-Windows.zip` | Saves and verifies a private backup, then replaces all ESP32 flash. Restore.cmd included. |
+| Fresh start in desktop Chrome or Edge | `-Web-FRESH.zip` | Writes all 8 MB at **0x0**. Creates a new identity. |
+| Setup, recovery and everyday controls | `-Docs.zip` | PDF and plain-text guides. |
+| Firmware source | `-Source.zip` | Pinned dependencies, build configuration and BUILD-v1.0.txt. |
 
-The Windows package is destructive. **Do not use it for a routine upgrade.** There is no identity import. The Mac package cannot switch a WaddaMesh device. If neither row fits, stop before flashing. GitHub's automatic source downloads reflect the tagged repository. Use the named Source ZIP for the firmware build.
+**Both fresh-install options replace all existing ESP32 data**, including the MeshCore identity, contacts, channels, settings and history. Export important data first. There is no automatic migration. The companion RP2040 is unchanged. Check your model before connecting. Use an unencrypted board with secure boot off.
 
-## Before connecting
+## Browser flashing
 
-Confirm the D1L label and attach the correct antenna before power-up. The radio may advertise automatically. The fresh-install preset requests 869.431 MHz, 62.5 kHz bandwidth, SF8, CR 4/8 and 22 dBm. The nominal lower edge is 869.39975 MHz. Check local band edges, antenna gain, power and airtime limits first. Existing Mac installations retain their saved profile.
+[Spacehuhn ESP Web Tool](https://esptool.spacehuhn.com/) needs no Python. Use **Connect**, confirm ESP32-S3 and make a private **Backup**. Check the size is 8,388,608 bytes. A size check alone cannot guarantee recovery. Follow the guide in your Web ZIP. The browser does not check your boot slot or validate the current firmware.
 
-Both installers need internet access and Python. Python 3.12 is recommended. Follow the matching guide in the Docs ZIP. Check the SHA-256 digest against the release notes before extracting.
+Use one file row and type only the digits in the field marked 0x. For UPDATE enter `20000`. For FRESH enter `0`. Check the filename and address before clicking **Program**. Never click **Erase**. Wait for **Done**, disconnect and restart. Confirm **Settings → Support → About** shows v1.0 and build 4351620.
 
-## Using RC4
+## Radio and storage
 
-- At **Storage & maps**, tap **Continue** without a card. Map tiles and extended history still need compatible storage.
-- Open **Chats → Feed**. Tap the top status bar to enter or leave full screen. Swipe to scroll and tap a message for route details.
-- Connect Wi-Fi to synchronise the clock. Check **Settings → Support → About** for the build.
+Attach an appropriate antenna before power-up. The D1L may advertise automatically. Fresh settings request 869.431 MHz, 62.5 kHz bandwidth, SF8, CR 4/8 and 22 dBm. The nominal lower edge is 869.39975 MHz. Check local band edges, antenna gain, power and airtime rules before proceeding. Existing installations retain their saved profile.
 
-## Testing and support
+The live feed works without Wi-Fi or an SD card. Tap Continue at Storage & maps. Map tiles and extended history need compatible storage. Use Settings → Connections → Wi-Fi → Scan to choose a 2.4 GHz network. Wi-Fi and Bluetooth companion mode are mutually exclusive.
 
-Software and simulated flash tests passed. Physical Windows installation, WaddaMesh recovery and long-term D1L stability remain unverified. Watch for unexpected taps and screen movement. When reporting problems include your previous firmware, OS, build, SD status and steps to reproduce. **Never upload backups, private keys, passwords or unredacted logs.**
+## Using the feed
 
-## Credits and licence
+Tap the top status bar to enter or leave full screen. Swipe to scroll. Tap a message for route details. Use Chats → Channels to pin, hide or mute a channel. Connect Wi-Fi for network time.
 
-Indicator OS is an unofficial derivative of [DeskOS-MeshCore v1.12.2](https://github.com/n30nex/DeskOS-MeshCore/releases/tag/v1.12.2) using [MeshCore](https://github.com/meshcore-dev/MeshCore). See the GPLv3 licence and third-party notices supplied with the downloads. Upstream names and build identifiers remain in the source and acknowledgements.
+## Verification and support
+
+Check the release notes for SHA-256 digests. The RC6 baseline was user-tested on a D1L. The v1.0 image and installer checks used software simulation. Physical browser flashing, Windows recovery and long-term operation of this exact build remain unverified. For support, include model, previous firmware, current build, installation method and symptoms. Never post backups, passwords, keys or unredacted logs.
+
+## Credits
+
+Based on [DeskOS-MeshCore v1.12.2](https://github.com/n30nex/DeskOS-MeshCore/releases/tag/v1.12.2) and [MeshCore](https://github.com/meshcore-dev/MeshCore). See LICENSE and THIRD_PARTY_NOTICES.md. The named Source ZIP contains the actual firmware sources. GitHub's automatically generated archives follow the tagged repository.

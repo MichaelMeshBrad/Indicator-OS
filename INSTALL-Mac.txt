@@ -1,0 +1,94 @@
+INDICATOR OS   /   MAC INSTALLATION AND RECOVERY
+SenseCAP Indicator D1L   |   v1.0   |   Build 4351620
+
+1   INSTALL INDICATOR OS ON A MAC
+--------------------------------------------------------------------
+This unofficial USB update is for an 8 MB SenseCAP Indicator D1L already
+running a recognised Indicator build. If Settings > Support > About shows
+v1.0, build 4351620, you can skip installation.
+
+Check compatibility first
+Use Indicator-OS-v1.0-Mac.zip. The installer supports earlier Indicator
+builds including RC1 through RC6 with the original layout and slot 0
+selected. It will stop on stock firmware, an unknown app or a different
+boot layout. Do not bypass those checks.
+
+The installer writes only the app. It makes no backup and offers no
+automatic rollback. Keep any existing backup private. Your identity,
+settings, stored messages and SD card are outside the area it writes.
+
+1    Prepare the Indicator and Mac
+Attach the correct antenna before power-up. The device may advertise
+automatically on saved radio settings. Check your local frequency, power,
+antenna gain and airtime limits before use.
+
+Use a reliable USB data cable and stable power. Disconnect other USB serial
+boards. Close browser flashers, serial monitors and the Mac chime listener.
+Keep your Mac awake throughout the update.
+
+You need internet access and Python 3.9 or later. Python 3.12 is
+recommended. If necessary, install Python from
+https://www.python.org/downloads/macos/.
+
+2    Extract and check the package
+Double-click the ZIP in Downloads. Open Terminal and run the following two
+lines. Each file should report OK. If any file fails, stop and extract a
+fresh copy.
+
+    cd ~/Downloads/Indicator-OS-v1.0-Mac
+    shasum -a 256 -c SHA256SUMS
+
+3    Start the installer
+    bash Install.command
+
+The script downloads esptool and pyserial into a temporary environment.
+Confirm the displayed USB port belongs to your D1L, then press Return. When
+prompted, type INSTALL and press Return. Pressing Return without typing
+INSTALL cancels the write.
+
+Leave the USB cable connected at 115200 baud until you see “Verified
+Indicator OS v1.0. Restarting.” This can take several minutes. Do not use
+the signed SD update menu for this ZIP.
+
+2   VERIFY THE UPDATE OR RECOVER
+--------------------------------------------------------------------
+After the restart, tap the top bar if full screen is active. Open Settings,
+scroll to Support and select About.
+
+Check the release
+Look for Indicator OS v1.0 and build 4351620. Your uptime, frequency and
+packet counts will vary.
+
+Check the radio
+Open Settings > Device > Radio and confirm your saved profile. The update
+leaves existing radio parameters in place.
+
+Check reception
+Open Chats > Feed. Send a channel message from another node. Confirm the
+sender, text, time and hop count appear.
+
+If the installer stops before writing
+No port or a busy port? Close anything using USB serial, including
+Chime.command. Connect only the D1L, try a direct USB connection and run
+the installer again. If Python is missing, install it and open a new
+Terminal window.
+
+“No write” means the installer did not flash the app during that attempt.
+For an unknown app, partition mismatch or boot record error, stop. Preserve
+the error text and confirm the previous build and hardware. Never erase
+flash or change boot records to force installation.
+
+If writing started but verification failed
+The app may no longer boot. Once the installer has stopped, correct the USB
+connection and rerun the same v1.0 package on the same device using the
+same Mac account. Keep the original folder and the hidden ~/.indicator-
+direct recovery marker.
+
+Recovery requires USB bootloader access and matching layout checks. If the
+retry fails, stop and keep the exact error and last successful step. Do not
+share flash backups, passwords, private keys or unredacted logs.
+
+Release status
+v1.0 passed software and simulated installer checks. Physical Mac USB
+operation and long-duration D1L stability remain unverified. For everyday
+controls and clock troubleshooting, see HELP.
