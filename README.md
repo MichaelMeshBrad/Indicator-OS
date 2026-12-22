@@ -6,7 +6,7 @@
 
 [![Release](https://img.shields.io/badge/release-v1.1-087f8c)](https://github.com/MichaelMeshBrad/Indicator-OS/releases/tag/V1.1) [![Hardware](https://img.shields.io/badge/hardware-D1L%20%7C%208%20MB-34495e)](#supported-hardware) [![License](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE) [![Testing](https://img.shields.io/badge/hardware%20validation-pending-orange)](#release-status)
 
-[**Download firmware**](https://github.com/MichaelMeshBrad/Indicator-OS/releases/tag/V1.1) · [Installation guide](RELEASE-NOTES.md) · [Release notes](RELEASE-NOTES.md) · [Report an issue](https://github.com/MichaelMeshBrad/Indicator-OS/issues)
+[**Download firmware**](https://github.com/MichaelMeshBrad/Indicator-OS/releases/tag/V1.1) · [Installation guide](docs/install.md) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/MichaelMeshBrad/Indicator-OS/issues)
 
 </div>
 
@@ -35,26 +35,9 @@ Use desktop Chrome or Edge on your computer. Choose **one** package:
 | Flash address | `0x20000` | `0x0` |
 | Data | Preserved on compatible installations | **All ESP32 flash data replaced** |
 
-> **Before you flash:** Read the [installation guide](RELEASE-NOTES.md), confirm the D1L model and save a private backup. Fresh installation creates a new MeshCore identity and removes previous contacts, keys, settings and internal history. If you cannot confirm the update layout and active slot, stop. Do not use the Erase option.
+> **Before you flash:** Read the [installation guide](docs/install.md), confirm the D1L model and save a private backup. Fresh installation creates a new MeshCore identity and removes previous contacts, keys, settings and internal history. If you cannot confirm the update layout and active slot, stop. Do not use the Erase option.
 
-[Open the installation guide →](RELEASE-NOTES.md)
-
-
-- Confirm the exact D1L model, 8 MB flash, no flash encryption and secure boot off.
-- Attach the correct antenna before powering up; the node may advertise automatically.
-- Export important data privately, use a reliable USB data cable and stable power.
-- Extract the ZIP, read its instructions and verify its SHA-256 against [the release checksums](v1.1/SHA256SUMS).
-- Do not proceed if your hardware, prior firmware or partition layout is uncertain.
-
-## Browser flashing
-
-1. Open [ESP Web Tool](https://esptool.spacehuhn.com/) in desktop Chrome or Edge (Mac or Windows). Close any other serial tools.
-2. Connect the D1L and confirm the detected chip is ESP32-S3.
-3. Save a private full flash backup. Check that it is 8,388,608 bytes; size alone cannot prove recoverability. Stop if the backup fails.
-4. Clear stale selections and load just the matching extracted BIN. In the address field marked `0x`, type `20000` for UPDATE or `0` for FRESH. Check the file and offset again.
-5. Click Program, keep USB connected and wait for completion. **Do not click Erase.**
-6. Disconnect and restart. In Settings → Support → About, verify v1.1 and build `f9caad7`.
-
+[Open the installation guide →](docs/install.md)
 
 ## Supported hardware
 
@@ -72,7 +55,7 @@ Use an appropriate antenna and check local radio frequency, power and airtime li
 - Wi-Fi remembers the enabled setting after a temporary connection failure.
 - Improved reply display inherited from v1.0.1.
 
-See the [full release notes](https://github.com/MichaelMeshBrad/Indicator-OS/releases/tag/V1.1).
+See the [full release notes](https://github.com/MichaelMeshBrad/Indicator-OS/releases/tag/V1.1) and [changelog](CHANGELOG.md).
 
 ## Release status
 
@@ -80,16 +63,17 @@ The v1.1 release reports 291 automated tests, 4,123 channel message checks and s
 
 ## Documentation and support
 
-- [Current installation and recovery precautions](RELEASE-NOTES.md)
-- [v1.1 SHA-256 checksums and install details](https://github.com/MichaelMeshBrad/Indicator-OS/releases/tag/V1.1)
-- The PDF and text guides currently in the repository apply to v1.0 (build `4351620`), not v1.1.
-- [Report a bug or suggest a feature](https://github.com/MichaelMeshBrad/Indicator-OS/issues)
+- [Current installation and recovery precautions](docs/install.md)
+- [Documentation index and older versions](docs/README.md)
+- [v1.1 SHA-256 checksums](docs/v1.1/SHA256SUMS)
+- [Hardware testing checklist](docs/testing.md)
+- [Report a bug or suggest a feature](https://github.com/MichaelMeshBrad/Indicator-OS/issues/new/choose)
 
 ## Source and contributions
 
 Indicator OS is distributed under the [GNU General Public License v3.0](LICENSE). **The corresponding firmware source and reproducible build instructions are not currently published in this repository or attached to the v1.1 release.** GitHub's automatically generated source archives contain the tagged repository files, not the full firmware source.
 
-Publishing the corresponding source, dependencies and build instructions for the exact released firmware remains a priority.
+See [source availability](docs/source.md) and [contributing](CONTRIBUTING.md).
 
 ## Credits
 

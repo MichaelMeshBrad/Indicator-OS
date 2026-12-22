@@ -1,6 +1,0 @@
-bc128ccf801424b3ac3bb8be31c5809cf7080001c48907a480ea37b499adb490  Indicator-OS-v1.0-Docs.zip
-94ff13632d957d8c153dc24b31eb03ccbbaf3dec217ea8d1c6211179d783c90f  Indicator-OS-v1.0-Mac.zip
-dff052669fc42eb583dccbdac77fa1871c96890408f85b74ef038f6be4070950  Indicator-OS-v1.0-Source.zip
-9794126f43ae5233507ef65111408099a04592f7ad71bd334b21d33f6bf671e5  Indicator-OS-v1.0-Web-FRESH.zip
-f49260ffc60ed19b015874e102b8683fc2be7a000c7a1fb8bda5777429ae83b3  Indicator-OS-v1.0-Web-UPDATE.zip
-6fd0ceb28b4654daaeae675fdbde9907c13cd1801cf317e09e3c3f8502f178ac  Indicator-OS-v1.0-Windows.zip

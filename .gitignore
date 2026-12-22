@@ -1,0 +1,21 @@
+# Desktop metadata
+.DS_Store
+**/.DS_Store
+Thumbs.db
+
+# Local build output
+.pio/
+build/
+dist/
+__pycache__/
+*.pyc
+
+# Local configuration and sensitive data
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.backup
+backups/
+flash-backups/
