@@ -1,44 +1,98 @@
-# Indicator OS v1.1
+<div align="center">
 
-A MeshCore channel display for the **Seeed SenseCAP Indicator D1L with 8 MB ESP32-S3 flash**. Follow received messages, see the time and hop count, and scroll through the feed in full screen.
+# Indicator OS
 
-**Build `4351620`** retains the RC6 firmware behaviour, including its Wi-Fi changes. This is an independent community release.
+**Standalone, touch-first MeshCore firmware for the Seeed SenseCAP Indicator D1L**
 
-## Choose a download
+[![Release](https://img.shields.io/badge/release-v1.1-087f8c)](https://github.com/MichaelMeshBrad/Indicator-OS/releases/tag/V1.1) [![Hardware](https://img.shields.io/badge/hardware-D1L%20%7C%208%20MB-34495e)](#supported-hardware) [![License](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE) [![Testing](https://img.shields.io/badge/hardware%20validation-pending-orange)](#release-status)
 
-Open **Releases → v1.1 → Assets**. Download the Docs ZIP and choose one installation path. Extract the ZIP before use.
+[**Download firmware**](https://github.com/MichaelMeshBrad/Indicator-OS/releases/tag/V1.1) · [Installation guide](RELEASE-NOTES.md) · [Release notes](RELEASE-NOTES.md) · [Report an issue](https://github.com/MichaelMeshBrad/Indicator-OS/issues)
 
-| Device and goal | ZIP filename ending | What happens |
+</div>
+
+---
+
+Indicator OS turns the SenseCAP Indicator D1L into a dedicated MeshCore terminal. Its touch-first interface puts the channel feed at the centre of the experience, so you can follow your local mesh without a connected phone.
+
+## Features
+
+- Full-screen, scrollable channel feed with up to 32 received messages in v1.1.
+- Sender, channel, time, hop count and message route information.
+- Channel management, inbox and direct messaging.
+- Contacts, node tools and SD card-supported mapping and extended history.
+- Wi-Fi connectivity for network time and compatible services; the live feed also works offline.
+
+## Download and install
+
+**Latest published release: v1.1 · build `f9caad7`**
+
+Use desktop Chrome or Edge on your computer. Choose **one** package:
+
+| | Update an existing installation | Fresh installation |
 | --- | --- | --- |
-| Existing Indicator OS on Mac | `-Mac.zip` | Checks the current firmware and boot slot before updating only the app. No automatic backup. |
-| RC6 confirmed in slot 0, desktop Chrome or Edge | `-Web-UPDATE.zip` | Manual app update at **0x20000**. Retains identity and settings on the supported layout. |
-| Switching from WaddaMesh on Windows | `-Windows.zip` | Saves and verifies a private backup, then replaces all ESP32 flash. Restore.cmd included. |
-| Fresh start in desktop Chrome or Edge | `-Web-FRESH.zip` | Writes all 8 MB at **0x0**. Creates a new identity. |
-| Setup, recovery and everyday controls | `-Docs.zip` | PDF and plain-text guides. |
-| Firmware source | `-Source.zip` | Pinned dependencies, build configuration and BUILD-v1.0.txt. |
+| Download | [Web UPDATE ZIP](https://github.com/MichaelMeshBrad/Indicator-OS/releases/download/V1.1/Indicator-OS-v1.1-Web-UPDATE.zip) | [Web FRESH ZIP](https://github.com/MichaelMeshBrad/Indicator-OS/releases/download/V1.1/Indicator-OS-v1.1-Web-FRESH.zip) |
+| Use when | Indicator OS RC6, v1.0 or v1.0.1 with original partition layout and slot 0 active | Clean install or switching from another firmware |
+| Flash address | `0x20000` | `0x0` |
+| Data | Preserved on compatible installations | **All ESP32 flash data replaced** |
 
-**Both fresh-install options replace all existing ESP32 data**, including the MeshCore identity, contacts, channels, settings and history. Export important data first. There is no automatic migration. The companion RP2040 is unchanged. Check your model before connecting. Use an unencrypted board with secure boot off.
+> **Before you flash:** Read the [installation guide](RELEASE-NOTES.md), confirm the D1L model and save a private backup. Fresh installation creates a new MeshCore identity and removes previous contacts, keys, settings and internal history. If you cannot confirm the update layout and active slot, stop. Do not use the Erase option.
+
+[Open the installation guide →](RELEASE-NOTES.md)
+
+
+- Confirm the exact D1L model, 8 MB flash, no flash encryption and secure boot off.
+- Attach the correct antenna before powering up; the node may advertise automatically.
+- Export important data privately, use a reliable USB data cable and stable power.
+- Extract the ZIP, read its instructions and verify its SHA-256 against [the release checksums](v1.1/SHA256SUMS).
+- Do not proceed if your hardware, prior firmware or partition layout is uncertain.
 
 ## Browser flashing
 
-[Spacehuhn ESP Web Tool](https://esptool.spacehuhn.com/) needs no Python. Use **Connect**, confirm ESP32-S3 and make a private **Backup**. Check the size is 8,388,608 bytes. A size check alone cannot guarantee recovery. Follow the guide in your Web ZIP. The browser does not check your boot slot or validate the current firmware.
+1. Open [ESP Web Tool](https://esptool.spacehuhn.com/) in desktop Chrome or Edge (Mac or Windows). Close any other serial tools.
+2. Connect the D1L and confirm the detected chip is ESP32-S3.
+3. Save a private full flash backup. Check that it is 8,388,608 bytes; size alone cannot prove recoverability. Stop if the backup fails.
+4. Clear stale selections and load just the matching extracted BIN. In the address field marked `0x`, type `20000` for UPDATE or `0` for FRESH. Check the file and offset again.
+5. Click Program, keep USB connected and wait for completion. **Do not click Erase.**
+6. Disconnect and restart. In Settings → Support → About, verify v1.1 and build `f9caad7`.
 
-Use one file row and type only the digits in the field marked 0x. For UPDATE enter `20000`. For FRESH enter `0`. Check the filename and address before clicking **Program**. Never click **Erase**. Wait for **Done**, disconnect and restart. Confirm **Settings → Support → About** shows v1.0 and build 4351620.
 
-## Radio and storage
+## Supported hardware
 
-Attach an appropriate antenna before power-up. The D1L may advertise automatically. Fresh settings request 869.431 MHz, 62.5 kHz bandwidth, SF8, CR 4/8 and 22 dBm. The nominal lower edge is 869.39975 MHz. Check local band edges, antenna gain, power and airtime rules before proceeding. Existing installations retain their saved profile.
+| Device | Status |
+| --- | --- |
+| Seeed SenseCAP Indicator D1L, ESP32-S3, 8 MB flash | Target device |
+| Other Indicator variants or flash sizes | Not supported by these packages |
+| Flash encryption or secure boot enabled | Not supported by these packages |
 
-The live feed works without Wi-Fi or an SD card. Tap Continue at Storage & maps. Map tiles and extended history need compatible storage. Use Settings → Connections → Wi-Fi → Scan to choose a 2.4 GHz network. Wi-Fi and Bluetooth companion mode are mutually exclusive.
+Use an appropriate antenna and check local radio frequency, power and airtime limits before powering up. Fresh installations use the preset described in the installation guide; existing compatible installations retain their saved profile.
 
-## Using the feed
+## What's new in v1.1
 
-Tap the top status bar to enter or leave full screen. Swipe to scroll. Tap a message for route details. Use Chats → Channels to pin, hide or mute a channel. Connect Wi-Fi for network time.
+- Larger channel feed: up to 32 received messages per session.
+- Wi-Fi remembers the enabled setting after a temporary connection failure.
+- Improved reply display inherited from v1.0.1.
 
-## Verification and support
+See the [full release notes](https://github.com/MichaelMeshBrad/Indicator-OS/releases/tag/V1.1).
 
-Check the release notes for SHA-256 digests. The RC6 baseline was user-tested on a D1L. The v1.0 image and installer checks used software simulation. Physical browser flashing, Windows recovery and long-term operation of this exact build remain unverified. For support, include model, previous firmware, current build, installation method and symptoms. Never post backups, passwords, keys or unredacted logs.
+## Release status
+
+The v1.1 release reports 291 automated tests, 4,123 channel message checks and successful simulated browser flashing. Physical flashing and reboot behaviour on a D1L still need confirmation. Treat this build as a testing release until hardware validation is complete.
+
+## Documentation and support
+
+- [Current installation and recovery precautions](RELEASE-NOTES.md)
+- [v1.1 SHA-256 checksums and install details](https://github.com/MichaelMeshBrad/Indicator-OS/releases/tag/V1.1)
+- The PDF and text guides currently in the repository apply to v1.0 (build `4351620`), not v1.1.
+- [Report a bug or suggest a feature](https://github.com/MichaelMeshBrad/Indicator-OS/issues)
+
+## Source and contributions
+
+Indicator OS is distributed under the [GNU General Public License v3.0](LICENSE). **The corresponding firmware source and reproducible build instructions are not currently published in this repository or attached to the v1.1 release.** GitHub's automatically generated source archives contain the tagged repository files, not the full firmware source.
+
+Publishing the corresponding source, dependencies and build instructions for the exact released firmware remains a priority.
 
 ## Credits
 
-Based on [DeskOS-MeshCore v1.12.2](https://github.com/n30nex/DeskOS-MeshCore/releases/tag/v1.12.2) and [MeshCore](https://github.com/meshcore-dev/MeshCore). See LICENSE and THIRD_PARTY_NOTICES.md. The named Source ZIP contains the actual firmware sources. GitHub's automatically generated archives follow the tagged repository.
+Indicator OS is an independent community project, based on [DeskOS-MeshCore v1.12.2](https://github.com/n30nex/DeskOS-MeshCore/releases/tag/v1.12.2) and [MeshCore](https://github.com/meshcore-dev/MeshCore), with contributions and development assisted by OpenAI Codex.
+
+See [third-party notices](THIRD_PARTY_NOTICES.md) for upstream libraries, fonts, maps and other attribution. Indicator OS is not an official Seeed Studio or MeshCore release.
