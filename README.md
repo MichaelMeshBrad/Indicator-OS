@@ -1,4 +1,4 @@
-# Indicator OS v1.0
+# Indicator OS v1.1
 
 A MeshCore channel display for the **Seeed SenseCAP Indicator D1L with 8 MB ESP32-S3 flash**. Follow received messages, see the time and hop count, and scroll through the feed in full screen.
 
@@ -6,7 +6,7 @@ A MeshCore channel display for the **Seeed SenseCAP Indicator D1L with 8 MB ESP3
 
 ## Choose a download
 
-Open **Releases → v1.0 → Assets**. Download the Docs ZIP and choose one installation path. Extract the ZIP before use.
+Open **Releases → v1.1 → Assets**. Download the Docs ZIP and choose one installation path. Extract the ZIP before use.
 
 | Device and goal | ZIP filename ending | What happens |
 | --- | --- | --- |

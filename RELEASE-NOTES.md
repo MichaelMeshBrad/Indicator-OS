@@ -1,29 +1,34 @@
-# Indicator OS v1.0 · SenseCAP Indicator D1L
+# Indicator OS v1.1 — A bigger channel Feed
 
-Build `4351620` carries forward RC6 with the final version label. Highlights include a channel-first feed, full-screen scrolling, time and hop count, optional SD storage, selectable Wi-Fi networks and automatic retry.
+**SenseCAP Indicator D1L · ESP32-S3 · 8 MB · Build `f9caad7`**
 
-**Use the 8 MB D1L only. Attach the antenna and check local radio limits before power-up.** The fresh preset requests 869.431 MHz, BW 62.5 kHz, SF8, CR 4/8 and 22 dBm. The lower nominal edge is 869.39975 MHz. The unit may advertise at startup.
+Once setup is complete, Indicator OS opens directly to **Chats → Feed**. Scroll through up to **32 received channel messages**, up from five. Each card shows the time and hop count. To send a message, open **Inbox** and choose a conversation.
 
-## Install
+## What changed
 
-- **Existing Indicator OS on Mac** — use the guarded Mac ZIP. It checks compatibility and updates only the app. No automatic backup.
-- **WaddaMesh on Windows** — use the Windows ZIP for a verified local backup before a fresh install. Python 3.12 recommended.
-- **Browser, no Python** — extract the matching Web ZIP and follow READ-FIRST. In [Spacehuhn](https://esptool.spacehuhn.com/) use Backup and keep the file private. Use one BIN and never click Erase.
-  - **Web-UPDATE** only for a known RC6 slot 0 installation. Enter `20000` in the hex field.
-  - **Web-FRESH** writes the complete 8 MB at `0`. Both fresh paths replace your identity and all ESP32 data. There is no migration.
-- **Docs** contains all guides. **Source** contains the matching build tree and pinned dependencies.
+- **More room to catch up.** The larger Feed lives in memory. After a restart, the existing saved history can restore up to 16 channel messages, including sent messages.
+- **Wi-Fi remembers your choice.** A temporary startup failure no longer saves Wi-Fi as off. If the router stays unavailable after the initial retries, the device checks again once a minute. If an earlier build saved Wi-Fi as off, enable it once in Settings.
+- **Reply handling from v1.0.1 is included.** Replies such as `@[Node] text` and `@Node text` appear as separate messages. When a reply has no message ID, the Feed avoids guessing which older message it belongs to. Line breaks and tabs display as spaces.
 
-Check Settings → Support → About for v1.0 / 4351620. The browser write path and installers were tested in simulation. This exact release still needs on-device verification.
+## Choose one web flasher download
 
-## SHA-256
+| Download | When to use it | Address | Enter in the 0x field |
+| --- | --- | --- | --- |
+| `Indicator-OS-v1.1-Web-UPDATE.zip` | Indicator OS RC6, v1.0 or v1.0.1 with the original partition layout and slot 0 active | `0x20000` | `20000` |
+| `Indicator-OS-v1.1-Web-FRESH.zip` | Clean install or switching from another firmware such as WaddaMesh | `0x0` | `0` |
 
-Use `shasum -a 256 filename.zip` on Mac or `Get-FileHash filename.zip -Algorithm SHA256` in PowerShell. Stop if the result differs.
+**FRESH overwrites all 8 MB of ESP32 flash**, including identity, channel keys, settings and internal history. A new identity is created. UPDATE writes only the application and preserves stored data on compatible installations. If you're unsure which slot is active, stop and verify before flashing.
 
-```text
-bc128ccf801424b3ac3bb8be31c5809cf7080001c48907a480ea37b499adb490  Indicator-OS-v1.0-Docs.zip
-94ff13632d957d8c153dc24b31eb03ccbbaf3dec217ea8d1c6211179d783c90f  Indicator-OS-v1.0-Mac.zip
-dff052669fc42eb583dccbdac77fa1871c96890408f85b74ef038f6be4070950  Indicator-OS-v1.0-Source.zip
-9794126f43ae5233507ef65111408099a04592f7ad71bd334b21d33f6bf671e5  Indicator-OS-v1.0-Web-FRESH.zip
-f49260ffc60ed19b015874e102b8683fc2be7a000c7a1fb8bda5777429ae83b3  Indicator-OS-v1.0-Web-UPDATE.zip
-6fd0ceb28b4654daaeae675fdbde9907c13cd1801cf317e09e3c3f8502f178ac  Indicator-OS-v1.0-Windows.zip
-```
+## Installation
+
+1. Use a standard 8 MB D1L with flash encryption and secure boot off. Attach the correct antenna before powering up. The device may advertise automatically.
+2. Extract the ZIP and read `READ-FIRST.txt`. Open the [ESP32 Web Flasher](https://esptool.spacehuhn.com/) in desktop Chrome or Edge. Connect and confirm ESP32-S3.
+3. Save a private backup before flashing. Stop if the backup fails. **Do not click Erase.**
+4. Load only the extracted BIN at the address above. Verify the offset, click **Program** and keep USB connected until completion.
+5. Restart and check **Settings → Support → About** for **v1.1** and build **`f9caad7`**.
+
+The clean install preset is 869.431 MHz, 62.5 kHz bandwidth, SF8, CR 4/8 and 22 dBm requested power. Check local frequency, power and airtime limits before use.
+
+## Verification
+
+291 automated tests and 4,123 channel message checks passed. Both images passed simulated browser flashing. Physical flashing and reboot behaviour still need confirmation on a D1L.
