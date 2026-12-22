@@ -1,0 +1,8 @@
+Indicator OS v1.2, build c3f27c3
+SenseCAP Indicator D1L, ESP32-S3, 8 MB
+Firmware revision c3f27c3c9b0b4b4bd7ab3b22e00648f8dcddd8ba
+Based on DeskOS-MeshCore v1.12.2 at f875dd871b786fc7c7a849c222e2d798e5c614f1
+https://github.com/n30nex/DeskOS-MeshCore/releases/tag/v1.12.2
+ESP-IDF v5.5.4, full_feature profile, conditional SD history
+See https://github.com/MichaelMeshBrad/Indicator-OS/blob/main/docs/source.md
+for source availability and THIRD_PARTY_NOTICES.md for attribution.

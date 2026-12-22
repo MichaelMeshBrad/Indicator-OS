@@ -1,0 +1,200 @@
+INDICATOR OS   /   EVERYDAY HELP
+SenseCAP Indicator D1L   |   v1.2   |   Build c3f27c3
+
+1   READ THE CHANNEL FEED
+--------------------------------------------------------------------
+After setup, Chats opens Feed. Tap the top status bar to enter or leave
+full screen. Swipe through messages in either view. Tap Chats from another
+screen to return to the feed.
+
+Read the top line
+WiFi shows the network connection. The clock uses local time. Boot counts
+arrivals since restart. Today tracks arrivals for the current day once the
+clock is set. RX is the age of the latest channel reception.
+
+Read a card
+Each card shows sender, channel, time and hops. A turquoise edge highlights
+recent messages.
+
+Read older messages
+Scroll down to hold your place. Scroll to the top to see new arrivals.
+
+Keep a conversation on screen
+The feed holds up to 32 received channel messages per session. The saved
+history holds up to 16 channel messages including sent messages. Long
+messages can reduce how many fit on screen. For older conversations or
+direct messages, open Inbox. If the feed keeps returning to the top, turn
+off Return after 60s idle under Chats > Display.
+
+Choose which channels appear
+Open Chats > Channels and tap a channel to cycle through Show, Pin and
+Hide. Pinned channels come first and can fill the list. Hide filters the
+feed and alerts. It does not disable reception or hide channel names from
+Activity.
+
+Unread counts appear beside channels. The new-message count while reading
+tracks arrivals since you paused. DM previews are off by default. Anyone
+near the display can read visible channel traffic and enabled previews.
+
+Understand hop count and signal
+Tap a card to see its route. Zero hops means no recorded repeater. Short
+hop IDs can match multiple nodes, and route details may expire after a
+restart. RSSI measures received power in dBm. SNR measures signal relative
+to noise in dB. Both describe the last radio link.
+
+2   SET UP A DESK DISPLAY
+--------------------------------------------------------------------
+Use Chats > Display for feed behaviour. Use Settings > Device > Display &
+clock for screen brightness, timeout and local time.
+
+Full screen and brightness
+Full screen hides controls after 15 seconds. Tap the top bar to restore
+them. Timeout blanks without locking. Tap to wake or set Timeout Off to
+stay lit.
+
+In Chats > Display tap Day and Night to cycle the two brightness levels.
+Night stays below Day. The mode button cycles Auto, Off and On. Auto uses
+night brightness from 22:00 to 07:00 local time once the clock is valid. On
+forces night brightness. Display & clock adjusts the active level.
+
+Connect Wi-Fi and set UK time
+1. Open Settings > Connections > Wi-Fi. Tap Scan and select a network.
+Enter the password and tap the tick, then Connect. Look for an IP address.
+Wi-Fi turns off Bluetooth companion mode.
+
+2. Open Settings > Device > Display & clock. For UK time, use the 15-minute
+zone buttons to set standard time to UTC. Select Europe / UK for daylight
+saving. British Summer Time is applied automatically.
+
+3. Look for Synced. The clock requests network time when Wi-Fi connects. An
+estimated time after restart can be inaccurate until the device reaches a
+time server.
+
+Set alerts by channel
+In Chats > Channels, select Edit sounds. Tap each channel to cycle through
+Glass, Ping, Pop and Mute. Select Edit filters to return to channel
+visibility controls. Mute also suppresses screen wake for that channel.
+
+Enable Wake on RX in either display menu. A visible, unmuted channel
+message or unmuted DM wakes Feed and restarts the timeout. Quiet Hours,
+manual Lock and open dialogs block wake. General notifications can stay
+off.
+
+Check privacy before leaving the room
+Anyone nearby can read messages when the Feed wakes. Disable DM previews
+under Chats > Channels and hide sensitive channels. For privacy, use manual
+Lock. Timeout alone only blanks the screen.
+
+3   SOLVE COMMON PROBLEMS
+--------------------------------------------------------------------
+If a quick tap is missed, hold it slightly longer.
+
+No channel messages appear
+Use a second node to send a fresh message. Check both radios use the same
+frequency, bandwidth, spreading factor, coding rate and channel key. Check
+that the channel is enabled and set to Show or Pin. Unpin busy channels
+temporarily.
+
+The intended profile is 869.431 MHz, 62.5 kHz bandwidth, SF8, coding rate
+4/8 and 22 dBm requested transmit power. Confirm local limits before
+transmitting. Wi-Fi is not required for MeshCore radio reception.
+
+The time is blank, estimated or one hour out
+Check Wi-Fi and internet access. Network time uses UDP port 123, which some
+networks block. Try another trusted network if sync never completes. For a
+one-hour difference in the UK, check standard time is UTC and DST is Europe
+/ UK. Do not add an extra hour manually.
+
+A message looks different from the phone
+Missing timestamps can display as elapsed time or --:--. Some emoji appear
+in monochrome. Flags, skin tones and joined emoji may display differently.
+For text entry, the main keyboard has an apostrophe and the áé key opens
+accents.
+
+No chime or screen wake
+Enable Wake on RX and close dialogs. Return to Feed. Check the channel is
+visible and unmuted. For chimes, enable notifications, check quiet hours
+and run the Mac listener. Presentation mode keeps the display awake.
+
+Maps are blank or Bluetooth has a new name
+Open Settings > Storage & maps > Map options. Auto uses a compatible SD
+provider when available. Map tiles need SD storage. OpenStreetMap needs Wi-
+Fi for uncached views and does not support bulk offline downloads. Leave
+existing SD folders intact.
+
+Bluetooth advertises as MeshCore-Indicator. A phone may cache the earlier
+name. Refresh its device list. The Bluetooth name and your saved MeshCore
+node name are separate.
+
+Collect useful information
+Open Settings > Support > About. Record the build, uptime, last reset and
+what happened just before the issue. Activity shows reception for up to 24
+hours since startup. Restarting clears these statistics. Keep private
+messages, keys and passwords out of screenshots.
+
+4   CHECK THE DISPLAY IN TWO MINUTES
+--------------------------------------------------------------------
+Use a second node on the same channel. Leave the Indicator on Chats > Feed.
+Anyone nearby can read the visible Feed when it wakes.
+
+Check the two brightness levels
+In Chats > Display, set Day to 70% and Night to 15%. Choose Night mode on
+to preview the dimmer level. Switch to Off for day brightness. Select Auto
+for the overnight schedule. If the clock is unavailable, Auto uses Day
+until the time is set.
+
+Try message wake
+Set Timeout to 30 seconds in Settings > Device > Display & clock. Enable
+Wake on RX. Turn off Presentation mode, close dialogs and return to Feed.
+Wait for the screen to go dark. Send a channel message from the second
+node. The display should wake at the active brightness and sleep again
+after the selected timeout without further traffic.
+
+Check whether the first tap selects anything
+Turn Wake on RX off. Wait for timeout. The next message should leave the
+screen dark. Tap once to wake it. That first tap should not open a message.
+Restore the timeout and wake setting you prefer.
+
+If the screen stays black after flashing
+Check which file and offset you used. UPDATE requires 20000 in the field
+marked 0x. Entering 2000 can damage the bootloader and partition table.
+Stop if you used the wrong address. Keep the original backup and do not
+erase flash.
+
+Report a problem
+Include the D1L model, build c3f27c3, previous firmware, installation
+method, offset and steps to reproduce. Remove private messages,
+identifiers, Wi-Fi names and credentials. Never attach a flash dump.
+
+5   CONNECT TO WI-FI
+--------------------------------------------------------------------
+Wi-Fi is optional for receiving radio messages. It enables network time and
+online maps. Bluetooth companion mode and Wi-Fi operate separately.
+
+Select a network
+Open Settings > Connections > Wi-Fi. Enable Wi-Fi and tap Scan. Choose a
+row. Networks reopens the last scan. Up to eight results appear.
+
+Compare signals
+A reading of -45 dBm is stronger than -80 dBm. Hidden networks require
+manual entry. Selecting a different name clears the unsaved password.
+
+Connect once
+Enter your password, tap the tick and select Connect. An empty field reuses
+the saved password for a matching profile.
+
+Watch the status
+Joining network means the radio is trying to associate. Waiting for IP
+address means it has associated and needs a network address. Once
+connected, the panel shows the address and channel. Leave the panel open
+during retries.
+
+If it fails
+Code 201 means no access point was found. Check the network name and 2.4
+GHz coverage. Code 202 means authentication failed. Check the password and
+router security mode.
+
+Code 2 means authentication expired and 205 means the join failed. The
+firmware retries automatically and can reduce Wi-Fi transmit power during
+retries. Try closer to the access point with a stable USB supply. Keep
+private credentials out of any reports.

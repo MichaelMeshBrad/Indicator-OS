@@ -1,11 +1,12 @@
 # Source availability
 
-The public repository currently contains documentation and release references, rather than the firmware implementation. The v1.1 release has two binary installation ZIPs. The automatically generated GitHub archives do not contain the complete firmware sources.
+This repository contains release documentation, checksums and notices. The GitHub-generated archives reflect the contents of the tagged repository. They do not include the complete firmware implementation.
 
-**Outstanding maintainer task:** publish the exact corresponding source for publicly distributed firmware builds, including v1.1 build `f9caad7` and earlier distributed versions, with the relevant license and notices.
+| Version | Firmware build | Release |
+| --- | --- | --- |
+| v1.2 | `c3f27c3` | [V1.2](https://github.com/MichaelMeshBrad/Indicator-OS/releases/tag/V1.2) |
+| v1.1 | `f9caad7` | [V1.1](https://github.com/MichaelMeshBrad/Indicator-OS/releases/tag/V1.1) |
 
-Before publishing, recover the actual build tree, verify its provenance and match it to the released image. Include firmware code, upstream dependency revisions and changes, build configuration, toolchain version, scripts, relevant license texts, and reproducible build steps. Review for accidentally included credentials or personal files. Do not substitute an unrelated source snapshot.
+For each binary distribution, the maintainer should provide the exact corresponding source with its build instructions, dependency revisions, configuration, patches and relevant notices. Link the matching source directly from the release and keep it available alongside the binaries.
 
-After publishing, link the source and build instructions directly from each corresponding release. Add automated builds only once the source and toolchain are available.
-
-See [LICENSE](../LICENSE) and [third-party notices](../THIRD_PARTY_NOTICES.md).
+See [LICENSE](../LICENSE), [build provenance](../notices/Origin.txt) and [third-party notices](../THIRD_PARTY_NOTICES.md).

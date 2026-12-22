@@ -1,23 +1,20 @@
 # Documentation
 
-## Current release: v1.1
+## Current release · v1.2
 
-- [Installation guide](install.md)
-- [Hardware testing checklist](testing.md)
-- [Release notes](v1.1/RELEASE-NOTES.md)
-- [Download checksums](v1.1/SHA256SUMS)
-- [Source availability](source.md)
-
-## Archive: v1.0 (build 4351620)
-
-These files are retained for historical reference and are **not instructions for v1.1**. Use the matching [v1.0 release](https://github.com/MichaelMeshBrad/Indicator-OS/releases/tag/V1.0) only if you intentionally need that version.
+- [Download and install](install.md) · [Release notes](v1.2/RELEASE-NOTES.md) · [SHA-256 checksums](v1.2/SHA256SUMS)
+- [Everyday help and display controls](help.md)
+- [Hardware testing checklist](testing.md) · [Source availability](source.md)
 
 | Guide | PDF | Text |
 | --- | --- | --- |
-| Everyday help | [PDF](v1.0/HELP.pdf) | [Text](v1.0/HELP.txt) |
-| Mac installer | [PDF](v1.0/INSTALL-Mac.pdf) | [Text](v1.0/INSTALL-Mac.txt) |
-| Windows installer | [PDF](v1.0/INSTALL-Windows.pdf) | [Text](v1.0/INSTALL-Windows.txt) |
-| Browser fresh install | [PDF](v1.0/WEB-FRESH.pdf) | [Text](v1.0/WEB-FRESH.txt) |
-| Browser update | [PDF](v1.0/WEB-UPDATE.pdf) | [Text](v1.0/WEB-UPDATE.txt) |
+| Everyday help | [PDF](v1.2/HELP.pdf) | [Text](v1.2/HELP.txt) |
+| Browser fresh install | [PDF](v1.2/WEB-FRESH.pdf) | [Text](v1.2/WEB-FRESH.txt) |
+| Browser update | [PDF](v1.2/WEB-UPDATE.pdf) | [Text](v1.2/WEB-UPDATE.txt) |
 
-The archived checksum files are original historical records, not newly verified manifests. One references an older README and the other references a source ZIP not attached to the public release.
+## Archive
+
+- [v1.1 · f9caad7](https://github.com/MichaelMeshBrad/Indicator-OS/releases/tag/V1.1) · [Checksums](v1.1/SHA256SUMS)
+- [v1.0 · 4351620](https://github.com/MichaelMeshBrad/Indicator-OS/releases/tag/V1.0) · The original release includes Mac, Windows and browser downloads.
+
+Use the instructions supplied with the matching version.

@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.2
+
+Build `c3f27c3`. [Release](https://github.com/MichaelMeshBrad/Indicator-OS/releases/tag/V1.2)
+
+- **Day and night brightness.** Tap **Day** or **Night** in Chats → Display to set each level. Auto switches to the lower level from 22:00 to 07:00 local time once the clock is set.
+- **Timeout without locking.** The display goes dark after the selected interval. The first tap wakes it without opening the item underneath. Manual Lock remains separate.
+- **Wake on RX.** A visible, unmuted channel message or an unmuted direct message can wake the Feed and restart the timeout. Check this switch after upgrading. Quiet Hours and manual Lock still take priority.
+
 ## v1.1 — 22 December 2026
 
 Build `f9caad7`. [Release](https://github.com/MichaelMeshBrad/Indicator-OS/releases/tag/V1.1)
